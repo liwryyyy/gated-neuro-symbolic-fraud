@@ -1,0 +1,26 @@
+# Local workspace, virtual environments, datasets, wheels & caches
+work/
+.venv/
+venv/
+*.csv
+*.whl
+*.log
+
+# Local reproduction harness & legacy outputs
+outputs/reproduction/
+outputs/run_experiment.py
+README.local.txt
+run.ps1
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

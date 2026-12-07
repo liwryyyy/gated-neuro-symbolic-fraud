@@ -1,0 +1,1054 @@
+{
+  "architecture": "GatedFuzzyNeuroSymbolicDetector",
+  "loss": "FocalLoss(alpha=0.75, gamma=2.0) + AuxSym(0.45) + Entropy(4e-4) + GatePrior(8e-4) + ClauseArity(5e-5) + ClauseDiv(2e-4)",
+  "config": {
+    "seed": 42,
+    "batch_size": 512,
+    "epochs": 30,
+    "lr": 0.001,
+    "num_threads": 8,
+    "top_k_pca_atoms": 9,
+    "num_fuzzy_clauses": 6
+  },
+  "splits": {
+    "temporal": {
+      "train_seconds": 70.3779809000007,
+      "best_epoch": 4,
+      "best_val_pr_auc": 0.7649469706309656,
+      "val_optimal_threshold": 0.6049280166625977,
+      "val_optimal_f1": 0.8372093023255813,
+      "val_optimal_sym_threshold": 0.4122745990753174,
+      "val_optimal_sym_f1": 0.813953488372093,
+      "test_full_at_0.5": {
+        "threshold": 0.5,
+        "pr_auc": 0.8062148967709796,
+        "roc_auc": 0.9817324403349329,
+        "precision": 0.7341772151898734,
+        "recall": 0.7733333333333333,
+        "f1": 0.7532467532467533,
+        "recall_at_fpr_0.1pct": 0.8266666666666667,
+        "alert_rate": 0.0013868895052842245,
+        "confusion_matrix": {
+          "tn": 56866,
+          "fp": 21,
+          "fn": 17,
+          "tp": 58
+        }
+      },
+      "test_full_at_val_tuned": {
+        "threshold": 0.6049280166625977,
+        "pr_auc": 0.8062148967709796,
+        "roc_auc": 0.9817324403349329,
+        "precision": 0.9464285714285714,
+        "recall": 0.7066666666666667,
+        "f1": 0.8091603053435115,
+        "recall_at_fpr_0.1pct": 0.8266666666666667,
+        "alert_rate": 0.000983111548049577,
+        "confusion_matrix": {
+          "tn": 56884,
+          "fp": 3,
+          "fn": 22,
+          "tp": 53
+        }
+      },
+      "test_symbolic_only_at_val_tuned": {
+        "threshold": 0.4122745990753174,
+        "pr_auc": 0.7729656529920447,
+        "roc_auc": 0.9622643720592285,
+        "precision": 0.847457627118644,
+        "recall": 0.6666666666666666,
+        "f1": 0.746268656716418,
+        "recall_at_fpr_0.1pct": 0.8,
+        "alert_rate": 0.0010357782381236614,
+        "confusion_matrix": {
+          "tn": 56878,
+          "fp": 9,
+          "fn": 25,
+          "tp": 50
+        }
+      },
+      "rule_summary": {
+        "atom_weight_normalized_entropy": 0.9963921722075748,
+        "clause_weight_normalized_entropy": 0.9996619631865394,
+        "max_atom_weight": 0.1147909164428711,
+        "clause_mix_ratio": 0.1738332062959671,
+        "atoms": [
+          {
+            "rule": "LOW_V17",
+            "feature": "V17",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -3.698171615600586,
+            "slope": 1.6796823740005493,
+            "weight": 0.09830161184072495,
+            "fraud_fire_rate": 0.37333333333333335,
+            "legit_fire_rate": 0.0001582083780125512
+          },
+          {
+            "rule": "LOW_V14",
+            "feature": "V14",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -3.637169361114502,
+            "slope": 1.6303164958953857,
+            "weight": 0.1147909164428711,
+            "fraud_fire_rate": 0.76,
+            "legit_fire_rate": 0.0018281857014783695
+          },
+          {
+            "rule": "LOW_V12",
+            "feature": "V12",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -2.8376026153564453,
+            "slope": 1.5489400625228882,
+            "weight": 0.09445466846227646,
+            "fraud_fire_rate": 0.6,
+            "legit_fire_rate": 7.031483467224498e-05
+          },
+          {
+            "rule": "LOW_V10",
+            "feature": "V10",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -2.2616918087005615,
+            "slope": 1.6448447704315186,
+            "weight": 0.10131556540727615,
+            "fraud_fire_rate": 0.6533333333333333,
+            "legit_fire_rate": 0.0034102694816038814
+          },
+          {
+            "rule": "LOW_V3",
+            "feature": "V3",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -2.0304791927337646,
+            "slope": 1.553850531578064,
+            "weight": 0.08169626444578171,
+            "fraud_fire_rate": 0.8133333333333334,
+            "legit_fire_rate": 0.07659043366674284
+          },
+          {
+            "rule": "LOW_V7",
+            "feature": "V7",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -1.795166254043579,
+            "slope": 1.5984454154968262,
+            "weight": 0.07923880964517593,
+            "fraud_fire_rate": 0.4266666666666667,
+            "legit_fire_rate": 0.016084518431276038
+          },
+          {
+            "rule": "LOW_V16",
+            "feature": "V16",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -2.6069626808166504,
+            "slope": 1.6040635108947754,
+            "weight": 0.09120512008666992,
+            "fraud_fire_rate": 0.38666666666666666,
+            "legit_fire_rate": 0.00989681298011848
+          },
+          {
+            "rule": "HIGH_V11",
+            "feature": "V11",
+            "operator": ">",
+            "direction": 1.0,
+            "threshold": 2.0353944301605225,
+            "slope": 1.566022515296936,
+            "weight": 0.08601084351539612,
+            "fraud_fire_rate": 0.49333333333333335,
+            "legit_fire_rate": 0.0005976760947140823
+          },
+          {
+            "rule": "HIGH_V4",
+            "feature": "V4",
+            "operator": ">",
+            "direction": 1.0,
+            "threshold": 1.5288482904434204,
+            "slope": 1.6707688570022583,
+            "weight": 0.101932592689991,
+            "fraud_fire_rate": 0.72,
+            "legit_fire_rate": 0.055179566509044244
+          },
+          {
+            "rule": "LOW_AMOUNT",
+            "feature": "LogAmount",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -0.44219502806663513,
+            "slope": 1.556375503540039,
+            "weight": 0.07657378911972046,
+            "fraud_fire_rate": 0.6,
+            "legit_fire_rate": 0.3958549404960712
+          },
+          {
+            "rule": "NIGHT_PEAK_TIME",
+            "feature": "Hour_cos",
+            "operator": ">",
+            "direction": 1.0,
+            "threshold": 0.31566643714904785,
+            "slope": 1.485764980316162,
+            "weight": 0.07447980344295502,
+            "fraud_fire_rate": 0.6,
+            "legit_fire_rate": 0.7105489830717036
+          }
+        ],
+        "clauses": [
+          {
+            "clause_id": "CLAUSE_1",
+            "expression": "LOW_V17 AND LOW_V14",
+            "members": [
+              {
+                "atom": "LOW_V17",
+                "membership": 0.8423181176185608
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.830052375793457
+              }
+            ],
+            "weight": 0.1668100655078888,
+            "fraud_fire_rate": 0.49333333333333335,
+            "legit_fire_rate": 0.0001582083780125512
+          },
+          {
+            "clause_id": "CLAUSE_2",
+            "expression": "LOW_V10 AND LOW_V12 AND LOW_V17",
+            "members": [
+              {
+                "atom": "LOW_V10",
+                "membership": 0.8368459939956665
+              },
+              {
+                "atom": "LOW_V12",
+                "membership": 0.8333331346511841
+              },
+              {
+                "atom": "LOW_V17",
+                "membership": 0.82354336977005
+              }
+            ],
+            "weight": 0.16382639110088348,
+            "fraud_fire_rate": 0.6,
+            "legit_fire_rate": 7.031483467224498e-05
+          },
+          {
+            "clause_id": "CLAUSE_3",
+            "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+            "members": [
+              {
+                "atom": "HIGH_V11",
+                "membership": 0.8530046343803406
+              },
+              {
+                "atom": "LOW_V12",
+                "membership": 0.8354916572570801
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.8077976703643799
+              }
+            ],
+            "weight": 0.1650332659482956,
+            "fraud_fire_rate": 0.64,
+            "legit_fire_rate": 0.0001582083780125512
+          },
+          {
+            "clause_id": "CLAUSE_4",
+            "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+            "members": [
+              {
+                "atom": "HIGH_V4",
+                "membership": 0.8597420454025269
+              },
+              {
+                "atom": "LOW_V10",
+                "membership": 0.8432673215866089
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.8082540035247803
+              }
+            ],
+            "weight": 0.17419128119945526,
+            "fraud_fire_rate": 0.72,
+            "legit_fire_rate": 0.00029883804735704114
+          },
+          {
+            "clause_id": "CLAUSE_5",
+            "expression": "LOW_V16 AND LOW_V3 AND LOW_V7",
+            "members": [
+              {
+                "atom": "LOW_V16",
+                "membership": 0.8291945457458496
+              },
+              {
+                "atom": "LOW_V3",
+                "membership": 0.8271485567092896
+              },
+              {
+                "atom": "LOW_V7",
+                "membership": 0.8216941356658936
+              }
+            ],
+            "weight": 0.15704259276390076,
+            "fraud_fire_rate": 0.49333333333333335,
+            "legit_fire_rate": 0.00017578708668061245
+          },
+          {
+            "clause_id": "CLAUSE_6",
+            "expression": "HIGH_V4 AND LOW_AMOUNT AND LOW_V14",
+            "members": [
+              {
+                "atom": "HIGH_V4",
+                "membership": 0.8513255715370178
+              },
+              {
+                "atom": "LOW_AMOUNT",
+                "membership": 0.8489066958427429
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.8077260851860046
+              }
+            ],
+            "weight": 0.1730964332818985,
+            "fraud_fire_rate": 0.6533333333333333,
+            "legit_fire_rate": 0.001933657953486737
+          }
+        ]
+      },
+      "gate_stats": {
+        "overall_mean": 0.7752888603132346,
+        "legit_mean": 0.7754825651724243,
+        "fraud_mean": 0.6283650159835815,
+        "fraud_median": 0.6151842474937439,
+        "fraud_rule_dominated_pct": 1.0
+      },
+      "latency_ms_per_sample": 2.0620625000083237,
+      "deterministic_20_runs": true,
+      "example_test_index": 1867,
+      "example_raw_amount": 1.18,
+      "example_time_hour": 40.56166666666667,
+      "example_fraud_explanation": {
+        "atoms": {
+          "HIGH_V11": {
+            "activation": 0.7283430695533752,
+            "feature": "V11",
+            "fired": true,
+            "operator": ">",
+            "signed_margin": 0.6297688484191895,
+            "slope": 1.566022515296936,
+            "threshold": 2.0353944301605225,
+            "value": 2.665163278579712,
+            "weight": 0.08601084351539612
+          },
+          "HIGH_V4": {
+            "activation": 0.9897506833076477,
+            "feature": "V4",
+            "fired": true,
+            "operator": ">",
+            "signed_margin": 2.7354124784469604,
+            "slope": 1.6707688570022583,
+            "threshold": 1.5288482904434204,
+            "value": 4.264260768890381,
+            "weight": 0.101932592689991
+          },
+          "LOW_AMOUNT": {
+            "activation": 0.8249643445014954,
+            "feature": "LogAmount",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 0.9961288273334503,
+            "slope": 1.556375503540039,
+            "threshold": -0.44219502806663513,
+            "value": -1.4383238554000854,
+            "weight": 0.07657378911972046
+          },
+          "LOW_V10": {
+            "activation": 0.913852870464325,
+            "feature": "V10",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 1.4357666969299316,
+            "slope": 1.6448447704315186,
+            "threshold": -2.2616918087005615,
+            "value": -3.697458505630493,
+            "weight": 0.10131556540727615
+          },
+          "LOW_V12": {
+            "activation": 0.9823511838912964,
+            "feature": "V12",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 2.5948567390441895,
+            "slope": 1.5489400625228882,
+            "threshold": -2.8376026153564453,
+            "value": -5.432459354400635,
+            "weight": 0.09445466846227646
+          },
+          "LOW_V14": {
+            "activation": 0.9999247789382935,
+            "feature": "V14",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 5.824514865875244,
+            "slope": 1.6303164958953857,
+            "threshold": -3.637169361114502,
+            "value": -9.461684226989746,
+            "weight": 0.1147909164428711
+          },
+          "LOW_V16": {
+            "activation": 0.3416425287723541,
+            "feature": "V16",
+            "fired": false,
+            "operator": "<",
+            "signed_margin": -0.4089508056640625,
+            "slope": 1.6040635108947754,
+            "threshold": -2.6069626808166504,
+            "value": -2.198011875152588,
+            "weight": 0.09120512008666992
+          },
+          "LOW_V17": {
+            "activation": 0.31875792145729065,
+            "feature": "V17",
+            "fired": false,
+            "operator": "<",
+            "signed_margin": -0.4521603584289551,
+            "slope": 1.6796823740005493,
+            "threshold": -3.698171615600586,
+            "value": -3.246011257171631,
+            "weight": 0.09830161184072495
+          },
+          "LOW_V3": {
+            "activation": 0.9692445397377014,
+            "feature": "V3",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 2.220578908920288,
+            "slope": 1.553850531578064,
+            "threshold": -2.0304791927337646,
+            "value": -4.251058101654053,
+            "weight": 0.08169626444578171
+          },
+          "LOW_V7": {
+            "activation": 0.36453619599342346,
+            "feature": "V7",
+            "fired": false,
+            "operator": "<",
+            "signed_margin": -0.3476686477661133,
+            "slope": 1.5984454154968262,
+            "threshold": -1.795166254043579,
+            "value": -1.4474976062774658,
+            "weight": 0.07923880964517593
+          },
+          "NIGHT_PEAK_TIME": {
+            "activation": 0.28545305132865906,
+            "feature": "Hour_cos",
+            "fired": false,
+            "operator": ">",
+            "signed_margin": -0.6175749003887177,
+            "slope": 1.485764980316162,
+            "threshold": 0.31566643714904785,
+            "value": -0.3019084632396698,
+            "weight": 0.07447980344295502
+          }
+        },
+        "clauses": [
+          {
+            "activation": 0.6341314911842346,
+            "clause_id": "CLAUSE_1",
+            "expression": "LOW_V17 AND LOW_V14",
+            "fired": true,
+            "weight": 0.1668100655078888
+          },
+          {
+            "activation": 0.6963720917701721,
+            "clause_id": "CLAUSE_2",
+            "expression": "LOW_V10 AND LOW_V12 AND LOW_V17",
+            "fired": true,
+            "weight": 0.16382639110088348
+          },
+          {
+            "activation": 0.8438565135002136,
+            "clause_id": "CLAUSE_3",
+            "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+            "fired": true,
+            "weight": 0.1650332659482956
+          },
+          {
+            "activation": 0.8946103453636169,
+            "clause_id": "CLAUSE_4",
+            "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+            "fired": true,
+            "weight": 0.17419128119945526
+          },
+          {
+            "activation": 0.5756141543388367,
+            "clause_id": "CLAUSE_5",
+            "expression": "LOW_V16 AND LOW_V3 AND LOW_V7",
+            "fired": true,
+            "weight": 0.15704259276390076
+          },
+          {
+            "activation": 0.8729212284088135,
+            "clause_id": "CLAUSE_6",
+            "expression": "HIGH_V4 AND LOW_AMOUNT AND LOW_V14",
+            "fired": true,
+            "weight": 0.1730964332818985
+          }
+        ],
+        "confidence": 0.8299707174301147,
+        "decision_mode": "Rule-Dominated",
+        "fired_atoms": [
+          "LOW_V14",
+          "LOW_V12",
+          "LOW_V10",
+          "LOW_V3",
+          "HIGH_V11",
+          "HIGH_V4",
+          "LOW_AMOUNT"
+        ],
+        "fired_clauses": [
+          "CLAUSE_1",
+          "CLAUSE_2",
+          "CLAUSE_3",
+          "CLAUSE_4",
+          "CLAUSE_5",
+          "CLAUSE_6"
+        ],
+        "gate_alpha": 0.6120553016662598,
+        "neural_confidence": 0.9107438921928406,
+        "prediction": "FRAUD",
+        "symbolic_confidence": 0.7536305785179138,
+        "symbolic_score": 0.7252508401870728,
+        "threshold": 0.6049280166625977
+      },
+      "checkpoint": "E:\\study\\neuro-symbolic-xai-fraud\\outputs\\improved\\p1\\gated_fuzzy_ns_temporal.pt"
+    },
+    "stratified": {
+      "train_seconds": 112.43270539999867,
+      "best_epoch": 13,
+      "best_val_pr_auc": 0.8099231530921234,
+      "val_optimal_threshold": 0.6533132195472717,
+      "val_optimal_f1": 0.8518518518518519,
+      "val_optimal_sym_threshold": 0.44239121675491333,
+      "val_optimal_sym_f1": 0.7964601769911505,
+      "test_full_at_0.5": {
+        "threshold": 0.5,
+        "pr_auc": 0.860170893285933,
+        "roc_auc": 0.9854262012908709,
+        "precision": 0.7280701754385965,
+        "recall": 0.8469387755102041,
+        "f1": 0.7830188679245284,
+        "recall_at_fpr_0.1pct": 0.8775510204081632,
+        "alert_rate": 0.0020013342228152103,
+        "confusion_matrix": {
+          "tn": 56833,
+          "fp": 31,
+          "fn": 15,
+          "tp": 83
+        }
+      },
+      "test_full_at_val_tuned": {
+        "threshold": 0.6533132195472717,
+        "pr_auc": 0.860170893285933,
+        "roc_auc": 0.9854262012908709,
+        "precision": 0.9058823529411765,
+        "recall": 0.7857142857142857,
+        "f1": 0.8415300546448088,
+        "recall_at_fpr_0.1pct": 0.8775510204081632,
+        "alert_rate": 0.0014922228854323935,
+        "confusion_matrix": {
+          "tn": 56856,
+          "fp": 8,
+          "fn": 21,
+          "tp": 77
+        }
+      },
+      "test_symbolic_only_at_val_tuned": {
+        "threshold": 0.44239121675491333,
+        "pr_auc": 0.7370447100230456,
+        "roc_auc": 0.9603237908134554,
+        "precision": 0.7685185185185185,
+        "recall": 0.8469387755102041,
+        "f1": 0.8058252427184466,
+        "recall_at_fpr_0.1pct": 0.8673469387755102,
+        "alert_rate": 0.001896000842667041,
+        "confusion_matrix": {
+          "tn": 56839,
+          "fp": 25,
+          "fn": 15,
+          "tp": 83
+        }
+      },
+      "rule_summary": {
+        "atom_weight_normalized_entropy": 0.9880867299410032,
+        "clause_weight_normalized_entropy": 0.9997938960855915,
+        "max_atom_weight": 0.1336381733417511,
+        "clause_mix_ratio": 0.1647239774465561,
+        "atoms": [
+          {
+            "rule": "LOW_V17",
+            "feature": "V17",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -3.1418426036834717,
+            "slope": 1.7765100002288818,
+            "weight": 0.09154783189296722,
+            "fraud_fire_rate": 0.7244897959183674,
+            "legit_fire_rate": 0.0004924029262802476
+          },
+          {
+            "rule": "LOW_V14",
+            "feature": "V14",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -3.4546639919281006,
+            "slope": 1.5782164335250854,
+            "weight": 0.1336381733417511,
+            "fraud_fire_rate": 0.8571428571428571,
+            "legit_fire_rate": 0.004853685987619583
+          },
+          {
+            "rule": "LOW_V12",
+            "feature": "V12",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -2.563215732574463,
+            "slope": 1.6218734979629517,
+            "weight": 0.08832308650016785,
+            "fraud_fire_rate": 0.8367346938775511,
+            "legit_fire_rate": 0.02344189645469893
+          },
+          {
+            "rule": "LOW_V10",
+            "feature": "V10",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -1.8670122623443604,
+            "slope": 1.765931487083435,
+            "weight": 0.10466385632753372,
+            "fraud_fire_rate": 0.826530612244898,
+            "legit_fire_rate": 0.010217360720315137
+          },
+          {
+            "rule": "LOW_V3",
+            "feature": "V3",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -1.6964863538742065,
+            "slope": 1.6599481105804443,
+            "weight": 0.08701841533184052,
+            "fraud_fire_rate": 0.7244897959183674,
+            "legit_fire_rate": 0.038460185706246486
+          },
+          {
+            "rule": "LOW_V16",
+            "feature": "V16",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -2.0237622261047363,
+            "slope": 1.6506068706512451,
+            "weight": 0.07899685949087143,
+            "fraud_fire_rate": 0.7653061224489796,
+            "legit_fire_rate": 0.0307927687113112
+          },
+          {
+            "rule": "LOW_V7",
+            "feature": "V7",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -1.399845004081726,
+            "slope": 1.7397152185440063,
+            "weight": 0.0648825541138649,
+            "fraud_fire_rate": 0.7244897959183674,
+            "legit_fire_rate": 0.031197242543612832
+          },
+          {
+            "rule": "HIGH_V11",
+            "feature": "V11",
+            "operator": ">",
+            "direction": 1.0,
+            "threshold": 1.7516984939575195,
+            "slope": 1.6420398950576782,
+            "weight": 0.08506244421005249,
+            "fraud_fire_rate": 0.826530612244898,
+            "legit_fire_rate": 0.0314786156443444
+          },
+          {
+            "rule": "HIGH_V4",
+            "feature": "V4",
+            "operator": ">",
+            "direction": 1.0,
+            "threshold": 1.3369489908218384,
+            "slope": 1.8597983121871948,
+            "weight": 0.1294747143983841,
+            "fraud_fire_rate": 0.8163265306122449,
+            "legit_fire_rate": 0.069041924592009
+          },
+          {
+            "rule": "LOW_AMOUNT",
+            "feature": "LogAmount",
+            "operator": "<",
+            "direction": -1.0,
+            "threshold": -0.6567679047584534,
+            "slope": 1.6438233852386475,
+            "weight": 0.07085432857275009,
+            "fraud_fire_rate": 0.47959183673469385,
+            "legit_fire_rate": 0.2688871693866066
+          },
+          {
+            "rule": "NIGHT_PEAK_TIME",
+            "feature": "Hour_cos",
+            "operator": ">",
+            "direction": 1.0,
+            "threshold": 0.3212031126022339,
+            "slope": 1.3523191213607788,
+            "weight": 0.0655377209186554,
+            "fraud_fire_rate": 0.4489795918367347,
+            "legit_fire_rate": 0.3896841586944288
+          }
+        ],
+        "clauses": [
+          {
+            "clause_id": "CLAUSE_1",
+            "expression": "LOW_V17 AND LOW_V14",
+            "members": [
+              {
+                "atom": "LOW_V17",
+                "membership": 0.8697518706321716
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.8384871482849121
+              }
+            ],
+            "weight": 0.1652463972568512,
+            "fraud_fire_rate": 0.7653061224489796,
+            "legit_fire_rate": 0.0006858469330332021
+          },
+          {
+            "clause_id": "CLAUSE_2",
+            "expression": "LOW_V10 AND LOW_V12 AND LOW_V17",
+            "members": [
+              {
+                "atom": "LOW_V10",
+                "membership": 0.8623083233833313
+              },
+              {
+                "atom": "LOW_V12",
+                "membership": 0.8412255048751831
+              },
+              {
+                "atom": "LOW_V17",
+                "membership": 0.8014059662818909
+              }
+            ],
+            "weight": 0.16391603648662567,
+            "fraud_fire_rate": 0.7959183673469388,
+            "legit_fire_rate": 0.0003693021947101857
+          },
+          {
+            "clause_id": "CLAUSE_3",
+            "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+            "members": [
+              {
+                "atom": "HIGH_V11",
+                "membership": 0.9040170311927795
+              },
+              {
+                "atom": "LOW_V12",
+                "membership": 0.8381204009056091
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.6914496421813965
+              }
+            ],
+            "weight": 0.16428478062152863,
+            "fraud_fire_rate": 0.8469387755102041,
+            "legit_fire_rate": 0.0010023916713562183
+          },
+          {
+            "clause_id": "CLAUSE_4",
+            "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+            "members": [
+              {
+                "atom": "HIGH_V4",
+                "membership": 0.9122014045715332
+              },
+              {
+                "atom": "LOW_V10",
+                "membership": 0.8743168711662292
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.7053280472755432
+              }
+            ],
+            "weight": 0.17309147119522095,
+            "fraud_fire_rate": 0.8061224489795918,
+            "legit_fire_rate": 0.000826533483398987
+          },
+          {
+            "clause_id": "CLAUSE_5",
+            "expression": "LOW_V3 AND LOW_V16 AND LOW_V7",
+            "members": [
+              {
+                "atom": "LOW_V3",
+                "membership": 0.8481027483940125
+              },
+              {
+                "atom": "LOW_V16",
+                "membership": 0.8235043287277222
+              },
+              {
+                "atom": "LOW_V7",
+                "membership": 0.7946504950523376
+              }
+            ],
+            "weight": 0.16094078123569489,
+            "fraud_fire_rate": 0.7551020408163265,
+            "legit_fire_rate": 0.0008968767585818796
+          },
+          {
+            "clause_id": "CLAUSE_6",
+            "expression": "HIGH_V4 AND LOW_AMOUNT AND LOW_V14",
+            "members": [
+              {
+                "atom": "HIGH_V4",
+                "membership": 0.90834641456604
+              },
+              {
+                "atom": "LOW_AMOUNT",
+                "membership": 0.889263927936554
+              },
+              {
+                "atom": "LOW_V14",
+                "membership": 0.7341861128807068
+              }
+            ],
+            "weight": 0.17252051830291748,
+            "fraud_fire_rate": 0.6632653061224489,
+            "legit_fire_rate": 0.009091868317388858
+          }
+        ]
+      },
+      "gate_stats": {
+        "overall_mean": 0.8060529666906127,
+        "legit_mean": 0.8062410847607269,
+        "fraud_mean": 0.6968984162929107,
+        "fraud_median": 0.6751622557640076,
+        "fraud_rule_dominated_pct": 0.9387755102040817
+      },
+      "latency_ms_per_sample": 1.630056499998318,
+      "deterministic_20_runs": true,
+      "example_test_index": 840,
+      "example_raw_amount": 0.01,
+      "example_time_hour": 15.835277777777778,
+      "example_fraud_explanation": {
+        "atoms": {
+          "HIGH_V11": {
+            "activation": 0.6806215643882751,
+            "feature": "V11",
+            "fired": true,
+            "operator": ">",
+            "signed_margin": 0.4607865810394287,
+            "slope": 1.6420398950576782,
+            "threshold": 1.7516984939575195,
+            "value": 2.2124850749969482,
+            "weight": 0.08506244421005249
+          },
+          "HIGH_V4": {
+            "activation": 0.6380476951599121,
+            "feature": "V4",
+            "fired": true,
+            "operator": ">",
+            "signed_margin": 0.30481839179992676,
+            "slope": 1.8597983121871948,
+            "threshold": 1.3369489908218384,
+            "value": 1.6417673826217651,
+            "weight": 0.1294747143983841
+          },
+          "LOW_AMOUNT": {
+            "activation": 0.884808361530304,
+            "feature": "LogAmount",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 1.2402634024620056,
+            "slope": 1.6438233852386475,
+            "threshold": -0.6567679047584534,
+            "value": -1.897031307220459,
+            "weight": 0.07085432857275009
+          },
+          "LOW_V10": {
+            "activation": 0.9901654124259949,
+            "feature": "V10",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 2.611633062362671,
+            "slope": 1.765931487083435,
+            "threshold": -1.8670122623443604,
+            "value": -4.478645324707031,
+            "weight": 0.10466385632753372
+          },
+          "LOW_V12": {
+            "activation": 0.9697494506835938,
+            "feature": "V12",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 2.137972831726074,
+            "slope": 1.6218734979629517,
+            "threshold": -2.563215732574463,
+            "value": -4.701188564300537,
+            "weight": 0.08832308650016785
+          },
+          "LOW_V14": {
+            "activation": 0.9911494255065918,
+            "feature": "V14",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 2.9896953105926514,
+            "slope": 1.5782164335250854,
+            "threshold": -3.4546639919281006,
+            "value": -6.444359302520752,
+            "weight": 0.1336381733417511
+          },
+          "LOW_V16": {
+            "activation": 0.9970394968986511,
+            "feature": "V16",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 3.525635242462158,
+            "slope": 1.6506068706512451,
+            "threshold": -2.0237622261047363,
+            "value": -5.5493974685668945,
+            "weight": 0.07899685949087143
+          },
+          "LOW_V17": {
+            "activation": 0.9997029900550842,
+            "feature": "V17",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 4.5715343952178955,
+            "slope": 1.7765100002288818,
+            "threshold": -3.1418426036834717,
+            "value": -7.713376998901367,
+            "weight": 0.09154783189296722
+          },
+          "LOW_V3": {
+            "activation": 0.5732231140136719,
+            "feature": "V3",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 0.1777247190475464,
+            "slope": 1.6599481105804443,
+            "threshold": -1.6964863538742065,
+            "value": -1.874211072921753,
+            "weight": 0.08701841533184052
+          },
+          "LOW_V7": {
+            "activation": 0.8739914298057556,
+            "feature": "V7",
+            "fired": true,
+            "operator": "<",
+            "signed_margin": 1.113240122795105,
+            "slope": 1.7397152185440063,
+            "threshold": -1.399845004081726,
+            "value": -2.513085126876831,
+            "weight": 0.0648825541138649
+          },
+          "NIGHT_PEAK_TIME": {
+            "activation": 0.23516018688678741,
+            "feature": "Hour_cos",
+            "fired": false,
+            "operator": ">",
+            "signed_margin": -0.8721310496330261,
+            "slope": 1.3523191213607788,
+            "threshold": 0.3212031126022339,
+            "value": -0.5509279370307922,
+            "weight": 0.0655377209186554
+          }
+        },
+        "clauses": [
+          {
+            "activation": 0.9305033683776855,
+            "clause_id": "CLAUSE_1",
+            "expression": "LOW_V17 AND LOW_V14",
+            "fired": true,
+            "weight": 0.1652463972568512
+          },
+          {
+            "activation": 0.9519821405410767,
+            "clause_id": "CLAUSE_2",
+            "expression": "LOW_V10 AND LOW_V12 AND LOW_V17",
+            "fired": true,
+            "weight": 0.16391603648662567
+          },
+          {
+            "activation": 0.8442907333374023,
+            "clause_id": "CLAUSE_3",
+            "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+            "fired": true,
+            "weight": 0.16428478062152863
+          },
+          {
+            "activation": 0.8352090716362,
+            "clause_id": "CLAUSE_4",
+            "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+            "fired": true,
+            "weight": 0.17309147119522095
+          },
+          {
+            "activation": 0.7901406288146973,
+            "clause_id": "CLAUSE_5",
+            "expression": "LOW_V3 AND LOW_V16 AND LOW_V7",
+            "fired": true,
+            "weight": 0.16094078123569489
+          },
+          {
+            "activation": 0.8107842803001404,
+            "clause_id": "CLAUSE_6",
+            "expression": "HIGH_V4 AND LOW_AMOUNT AND LOW_V14",
+            "fired": true,
+            "weight": 0.17252051830291748
+          }
+        ],
+        "confidence": 0.8368405103683472,
+        "decision_mode": "Rule-Dominated",
+        "fired_atoms": [
+          "LOW_V17",
+          "LOW_V14",
+          "LOW_V12",
+          "LOW_V10",
+          "LOW_V3",
+          "LOW_V16",
+          "LOW_V7",
+          "HIGH_V11",
+          "HIGH_V4",
+          "LOW_AMOUNT"
+        ],
+        "fired_clauses": [
+          "CLAUSE_1",
+          "CLAUSE_2",
+          "CLAUSE_3",
+          "CLAUSE_4",
+          "CLAUSE_5",
+          "CLAUSE_6"
+        ],
+        "gate_alpha": 0.7332234978675842,
+        "neural_confidence": 0.8201721906661987,
+        "prediction": "FRAUD",
+        "symbolic_confidence": 0.8425887227058411,
+        "symbolic_score": 0.8242897987365723,
+        "threshold": 0.6533132195472717
+      },
+      "checkpoint": "E:\\study\\neuro-symbolic-xai-fraud\\outputs\\improved\\p1\\gated_fuzzy_ns_stratified.pt"
+    }
+  },
+  "figure": "E:\\study\\neuro-symbolic-xai-fraud\\outputs\\improved\\p1\\p1_architecture_analysis.png",
+  "total_seconds": 193.001235300002
+}

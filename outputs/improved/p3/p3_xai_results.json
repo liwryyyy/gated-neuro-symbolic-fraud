@@ -1,0 +1,602 @@
+{
+  "split_mode": "temporal",
+  "faithfulness": {
+    "num_detected_frauds": 53,
+    "threshold": 0.6049280166625977,
+    "k_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "symbolic_ablation": {
+      "top_k_full_prob_mean": [
+        0.8031889717533903,
+        0.7201515841034224,
+        0.6470712951894076,
+        0.5769295608097652,
+        0.50884248175711,
+        0.4462698743028461,
+        0.3925744576274224,
+        0.3494188996418467,
+        0.31793899665463643
+      ],
+      "rand_k_full_prob_mean": [
+        0.8031889717533903,
+        0.763974179411834,
+        0.7189005645940888,
+        0.6648539808561216,
+        0.6144996462003239,
+        0.5641584664020899,
+        0.5072492596113457,
+        0.44701831948082416,
+        0.401948694238123
+      ],
+      "top_k_sym_prob_mean": [
+        0.7163603778155345,
+        0.5561776906251907,
+        0.42431924646755437,
+        0.31105788178601357,
+        0.2196834881631833,
+        0.15350373419669439,
+        0.1081230934217291,
+        0.07829517329920013,
+        0.06018778513062675
+      ],
+      "rand_k_sym_prob_mean": [
+        0.7163603778155345,
+        0.639542865415789,
+        0.552581336813153,
+        0.4506918839688571,
+        0.3665229832226376,
+        0.28779341308575757,
+        0.21439598301109278,
+        0.1523181750245814,
+        0.1136393923242137
+      ],
+      "comprehensiveness_sym_branch": 0.47744186617926043,
+      "comprehensiveness_sym_branch_random": 0.3691746237072742,
+      "comprehensiveness_full_model": 0.30828932799258324,
+      "comprehensiveness_full_model_random": 0.21786358290404645
+    },
+    "input_space_intervention": {
+      "top_k_full_prob_mean": [
+        0.8031889717533903,
+        0.5833373901978979,
+        0.3909745725258341,
+        0.2574475867287168,
+        0.1443713682721246,
+        0.09893455047090098,
+        0.07620641427501193,
+        0.05966018298465126,
+        0.052627121291632925
+      ],
+      "rand_k_full_prob_mean": [
+        0.8031889717533903,
+        0.7870028789313332,
+        0.7625793054418742,
+        0.7326252674719074,
+        0.7038717741111539,
+        0.7054385698628876,
+        0.663239150592741,
+        0.6628566194255399,
+        0.625776141727308
+      ],
+      "top_k_flip_rate": [
+        0.0,
+        0.6981132075471698,
+        0.8867924528301887,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rand_k_flip_rate": [
+        0.0,
+        0.018867924528301886,
+        0.08301886792452831,
+        0.12830188679245286,
+        0.21132075471698106,
+        0.19622641509433963,
+        0.28301886792452824,
+        0.28679245283018856,
+        0.35094339622641496
+      ],
+      "comprehensiveness_top_rules": 0.595244073410044,
+      "comprehensiveness_random_features": 0.09776525830779716,
+      "faithfulness_gain_ratio": 6.088503050194172
+    }
+  },
+  "counterfactual_cases": [
+    {
+      "case_label": "多规则强共识并发欺诈 (Symbolic-Neural Consensus Fraud)",
+      "test_index": 6860,
+      "raw_amount_usd": 0.0,
+      "time_hour": 41.13166666666667,
+      "hour_of_day": 17.131666666666668,
+      "prediction": "FRAUD",
+      "confidence": 0.7502859234809875,
+      "threshold": 0.6049280166625977,
+      "symbolic_confidence": 0.6474738717079163,
+      "neural_confidence": 0.8823211789131165,
+      "gate_alpha": 0.6501004695892334,
+      "decision_mode": "Rule-Dominated",
+      "num_fired_atoms": 7,
+      "num_fired_clauses": 3,
+      "fired_rules": [
+        {
+          "rule": "LOW_V14",
+          "feature": "V14",
+          "value_z": -8.933311462402344,
+          "operator": "<",
+          "threshold_z": -3.637169361114502,
+          "overshoot_z": 5.296142101287842,
+          "activation": 0.999822199344635,
+          "weight": 0.1147909164428711
+        },
+        {
+          "rule": "HIGH_V4",
+          "feature": "V4",
+          "value_z": 4.2033162117004395,
+          "operator": ">",
+          "threshold_z": 1.5288482904434204,
+          "overshoot_z": 2.674467921257019,
+          "activation": 0.9886645078659058,
+          "weight": 0.101932592689991
+        },
+        {
+          "rule": "LOW_V10",
+          "feature": "V10",
+          "value_z": -3.108767032623291,
+          "operator": "<",
+          "threshold_z": -2.2616918087005615,
+          "overshoot_z": 0.8470752239227295,
+          "activation": 0.8011197447776794,
+          "weight": 0.10131556540727615
+        },
+        {
+          "rule": "LOW_V3",
+          "feature": "V3",
+          "value_z": -4.118132591247559,
+          "operator": "<",
+          "threshold_z": -2.0304791927337646,
+          "overshoot_z": 2.087653398513794,
+          "activation": 0.9624533653259277,
+          "weight": 0.08169626444578171
+        },
+        {
+          "rule": "HIGH_V11",
+          "feature": "V11",
+          "value_z": 3.3851308822631836,
+          "operator": ">",
+          "threshold_z": 2.0353944301605225,
+          "overshoot_z": 1.3497364521026611,
+          "activation": 0.8922293186187744,
+          "weight": 0.08601084351539612
+        },
+        {
+          "rule": "LOW_AMOUNT",
+          "feature": "LogAmount",
+          "value_z": -1.9086745977401733,
+          "operator": "<",
+          "threshold_z": -0.44219502806663513,
+          "overshoot_z": 1.4664795696735382,
+          "activation": 0.9074082374572754,
+          "weight": 0.07657378911972046,
+          "raw_amount_usd": 0.0,
+          "threshold_usd": 10.356752101877298
+        },
+        {
+          "rule": "LOW_V12",
+          "feature": "V12",
+          "value_z": -3.4871597290039062,
+          "operator": "<",
+          "threshold_z": -2.8376026153564453,
+          "overshoot_z": 0.6495571136474609,
+          "activation": 0.7322611212730408,
+          "weight": 0.09445466846227646
+        }
+      ],
+      "fired_clauses": [
+        {
+          "clause_id": "CLAUSE_3",
+          "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+          "activation": 0.8128933906555176,
+          "fired": true,
+          "weight": 0.1650332659482956
+        },
+        {
+          "clause_id": "CLAUSE_4",
+          "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+          "activation": 0.8523086905479431,
+          "fired": true,
+          "weight": 0.17419128119945526
+        },
+        {
+          "clause_id": "CLAUSE_6",
+          "expression": "HIGH_V4 AND LOW_AMOUNT AND LOW_V14",
+          "activation": 0.8786056041717529,
+          "fired": true,
+          "weight": 0.1730964332818985
+        }
+      ],
+      "counterfactual_flipped": true,
+      "counterfactual_min_steps": 1,
+      "counterfactual_final_prob": 0.47167977690696716,
+      "counterfactual_steps": [
+        {
+          "step": 1,
+          "rule": "LOW_V14",
+          "feature": "V14",
+          "from_z": -8.933311462402344,
+          "to_z": 0.01491224579513073,
+          "threshold_z": -3.637169361114502,
+          "prob_after": 0.47167977690696716,
+          "prob_drop": 0.2786061465740204,
+          "human_desc": "V14 由 -8.93σ (越界阈值 <-3.64σ) 恢复至正常均值 +0.01σ"
+        }
+      ],
+      "trajectory": [
+        {
+          "step": 0,
+          "action": "原始交易 (Original)",
+          "feature": "-",
+          "prob": 0.7502859234809875,
+          "flipped": false
+        },
+        {
+          "step": 1,
+          "action": "修正 LOW_V14",
+          "feature": "V14",
+          "prob": 0.47167977690696716,
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "case_label": "大额高危异常欺诈 (High-Value Fraud)",
+      "test_index": 21322,
+      "raw_amount_usd": 1504.93,
+      "time_hour": 42.855,
+      "hour_of_day": 18.854999999999997,
+      "prediction": "FRAUD",
+      "confidence": 0.6905418038368225,
+      "threshold": 0.6049280166625977,
+      "symbolic_confidence": 0.5396975874900818,
+      "neural_confidence": 0.8556206822395325,
+      "gate_alpha": 0.6028235554695129,
+      "decision_mode": "Rule-Dominated",
+      "num_fired_atoms": 7,
+      "num_fired_clauses": 3,
+      "fired_rules": [
+        {
+          "rule": "LOW_V14",
+          "feature": "V14",
+          "value_z": -6.335753917694092,
+          "operator": "<",
+          "threshold_z": -3.637169361114502,
+          "overshoot_z": 2.69858455657959,
+          "activation": 0.9878661632537842,
+          "weight": 0.1147909164428711
+        },
+        {
+          "rule": "LOW_V10",
+          "feature": "V10",
+          "value_z": -4.0434064865112305,
+          "operator": "<",
+          "threshold_z": -2.2616918087005615,
+          "overshoot_z": 1.781714677810669,
+          "activation": 0.9493407011032104,
+          "weight": 0.10131556540727615
+        },
+        {
+          "rule": "LOW_V3",
+          "feature": "V3",
+          "value_z": -4.82177734375,
+          "operator": "<",
+          "threshold_z": -2.0304791927337646,
+          "overshoot_z": 2.7912981510162354,
+          "activation": 0.9870964288711548,
+          "weight": 0.08169626444578171
+        },
+        {
+          "rule": "HIGH_V4",
+          "feature": "V4",
+          "value_z": 2.273289680480957,
+          "operator": ">",
+          "threshold_z": 1.5288482904434204,
+          "overshoot_z": 0.7444413900375366,
+          "activation": 0.7762229442596436,
+          "weight": 0.101932592689991
+        },
+        {
+          "rule": "LOW_V12",
+          "feature": "V12",
+          "value_z": -3.332308292388916,
+          "operator": "<",
+          "threshold_z": -2.8376026153564453,
+          "overshoot_z": 0.4947056770324707,
+          "activation": 0.6827133297920227,
+          "weight": 0.09445466846227646
+        },
+        {
+          "rule": "HIGH_V11",
+          "feature": "V11",
+          "value_z": 2.668212413787842,
+          "operator": ">",
+          "threshold_z": 2.0353944301605225,
+          "overshoot_z": 0.6328179836273193,
+          "activation": 0.7292868494987488,
+          "weight": 0.08601084351539612
+        },
+        {
+          "rule": "NIGHT_PEAK_TIME",
+          "feature": "Hour_cos",
+          "value_z": 0.510124683380127,
+          "operator": ">",
+          "threshold_z": 0.31566643714904785,
+          "overshoot_z": 0.1944582462310791,
+          "activation": 0.5717315077781677,
+          "weight": 0.07447980344295502
+        }
+      ],
+      "fired_clauses": [
+        {
+          "clause_id": "CLAUSE_2",
+          "expression": "LOW_V10 AND LOW_V12 AND LOW_V17",
+          "activation": 0.5206643342971802,
+          "fired": true,
+          "weight": 0.16382639110088348
+        },
+        {
+          "clause_id": "CLAUSE_3",
+          "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+          "activation": 0.7394936680793762,
+          "fired": true,
+          "weight": 0.1650332659482956
+        },
+        {
+          "clause_id": "CLAUSE_4",
+          "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+          "activation": 0.8145890831947327,
+          "fired": true,
+          "weight": 0.17419128119945526
+        }
+      ],
+      "counterfactual_flipped": true,
+      "counterfactual_min_steps": 1,
+      "counterfactual_final_prob": 0.5752515196800232,
+      "counterfactual_steps": [
+        {
+          "step": 1,
+          "rule": "LOW_V14",
+          "feature": "V14",
+          "from_z": -6.335753917694092,
+          "to_z": 0.01491224579513073,
+          "threshold_z": -3.637169361114502,
+          "prob_after": 0.5752515196800232,
+          "prob_drop": 0.11529028415679932,
+          "human_desc": "V14 由 -6.34σ (越界阈值 <-3.64σ) 恢复至正常均值 +0.01σ"
+        }
+      ],
+      "trajectory": [
+        {
+          "step": 0,
+          "action": "原始交易 (Original)",
+          "feature": "-",
+          "prob": 0.6905418038368225,
+          "flipped": false
+        },
+        {
+          "step": 1,
+          "action": "修正 LOW_V14",
+          "feature": "V14",
+          "prob": 0.5752515196800232,
+          "flipped": true
+        }
+      ]
+    },
+    {
+      "case_label": "小额测卡全规则命中欺诈 (Card-Testing All-Rule Fraud)",
+      "test_index": 13600,
+      "raw_amount_usd": 10.7,
+      "time_hour": 41.9525,
+      "hour_of_day": 17.9525,
+      "prediction": "FRAUD",
+      "confidence": 0.8795778751373291,
+      "threshold": 0.6049280166625977,
+      "symbolic_confidence": 0.8219101428985596,
+      "neural_confidence": 0.9315293431282043,
+      "gate_alpha": 0.5753354430198669,
+      "decision_mode": "Rule-Dominated",
+      "num_fired_atoms": 8,
+      "num_fired_clauses": 6,
+      "fired_rules": [
+        {
+          "rule": "LOW_V14",
+          "feature": "V14",
+          "value_z": -7.894354343414307,
+          "operator": "<",
+          "threshold_z": -3.637169361114502,
+          "overshoot_z": 4.257184982299805,
+          "activation": 0.9990332126617432,
+          "weight": 0.1147909164428711
+        },
+        {
+          "rule": "LOW_V17",
+          "feature": "V17",
+          "value_z": -7.488866329193115,
+          "operator": "<",
+          "threshold_z": -3.698171615600586,
+          "overshoot_z": 3.7906947135925293,
+          "activation": 0.9982859492301941,
+          "weight": 0.09830161184072495
+        },
+        {
+          "rule": "LOW_V10",
+          "feature": "V10",
+          "value_z": -4.334554195404053,
+          "operator": "<",
+          "threshold_z": -2.2616918087005615,
+          "overshoot_z": 2.072862386703491,
+          "activation": 0.9680012464523315,
+          "weight": 0.10131556540727615
+        },
+        {
+          "rule": "LOW_V16",
+          "feature": "V16",
+          "value_z": -4.6003923416137695,
+          "operator": "<",
+          "threshold_z": -2.6069626808166504,
+          "overshoot_z": 1.9934296607971191,
+          "activation": 0.9607434272766113,
+          "weight": 0.09120512008666992
+        },
+        {
+          "rule": "HIGH_V11",
+          "feature": "V11",
+          "value_z": 3.3363819122314453,
+          "operator": ">",
+          "threshold_z": 2.0353944301605225,
+          "overshoot_z": 1.3009874820709229,
+          "activation": 0.8846657872200012,
+          "weight": 0.08601084351539612
+        },
+        {
+          "rule": "LOW_V3",
+          "feature": "V3",
+          "value_z": -3.6267611980438232,
+          "operator": "<",
+          "threshold_z": -2.0304791927337646,
+          "overshoot_z": 1.5962820053100586,
+          "activation": 0.9227551221847534,
+          "weight": 0.08169626444578171
+        },
+        {
+          "rule": "LOW_V12",
+          "feature": "V12",
+          "value_z": -3.65435791015625,
+          "operator": "<",
+          "threshold_z": -2.8376026153564453,
+          "overshoot_z": 0.8167552947998047,
+          "activation": 0.7799036502838135,
+          "weight": 0.09445466846227646
+        },
+        {
+          "rule": "LOW_V7",
+          "feature": "V7",
+          "value_z": -2.5413599014282227,
+          "operator": "<",
+          "threshold_z": -1.795166254043579,
+          "overshoot_z": 0.7461936473846436,
+          "activation": 0.7672325372695923,
+          "weight": 0.07923880964517593
+        }
+      ],
+      "fired_clauses": [
+        {
+          "clause_id": "CLAUSE_1",
+          "expression": "LOW_V17 AND LOW_V14",
+          "activation": 0.9128148555755615,
+          "fired": true,
+          "weight": 0.1668100655078888
+        },
+        {
+          "clause_id": "CLAUSE_2",
+          "expression": "LOW_V10 AND LOW_V12 AND LOW_V17",
+          "activation": 0.8711737394332886,
+          "fired": true,
+          "weight": 0.16382639110088348
+        },
+        {
+          "clause_id": "CLAUSE_3",
+          "expression": "HIGH_V11 AND LOW_V12 AND LOW_V14",
+          "activation": 0.8539496064186096,
+          "fired": true,
+          "weight": 0.1650332659482956
+        },
+        {
+          "clause_id": "CLAUSE_4",
+          "expression": "HIGH_V4 AND LOW_V10 AND LOW_V14",
+          "activation": 0.7187857031822205,
+          "fired": true,
+          "weight": 0.17419128119945526
+        },
+        {
+          "clause_id": "CLAUSE_5",
+          "expression": "LOW_V16 AND LOW_V3 AND LOW_V7",
+          "activation": 0.8488622903823853,
+          "fired": true,
+          "weight": 0.15704259276390076
+        },
+        {
+          "clause_id": "CLAUSE_6",
+          "expression": "HIGH_V4 AND LOW_AMOUNT AND LOW_V14",
+          "activation": 0.6135190725326538,
+          "fired": true,
+          "weight": 0.1730964332818985
+        }
+      ],
+      "counterfactual_flipped": true,
+      "counterfactual_min_steps": 2,
+      "counterfactual_final_prob": 0.41619113087654114,
+      "counterfactual_steps": [
+        {
+          "step": 1,
+          "rule": "LOW_V14",
+          "feature": "V14",
+          "from_z": -7.894354343414307,
+          "to_z": 0.01491224579513073,
+          "threshold_z": -3.637169361114502,
+          "prob_after": 0.6820232272148132,
+          "prob_drop": 0.19755464792251587,
+          "human_desc": "V14 由 -7.89σ (越界阈值 <-3.64σ) 恢复至正常均值 +0.01σ"
+        },
+        {
+          "step": 2,
+          "rule": "LOW_V12",
+          "feature": "V12",
+          "from_z": -3.65435791015625,
+          "to_z": 0.012602819129824638,
+          "threshold_z": -2.8376026153564453,
+          "prob_after": 0.41619113087654114,
+          "prob_drop": 0.2658320963382721,
+          "human_desc": "V12 由 -3.65σ (越界阈值 <-2.84σ) 恢复至正常均值 +0.01σ"
+        }
+      ],
+      "trajectory": [
+        {
+          "step": 0,
+          "action": "原始交易 (Original)",
+          "feature": "-",
+          "prob": 0.8795778751373291,
+          "flipped": false
+        },
+        {
+          "step": 1,
+          "action": "修正 LOW_V14",
+          "feature": "V14",
+          "prob": 0.6820232272148132,
+          "flipped": false
+        },
+        {
+          "step": 2,
+          "action": "修正 LOW_V12",
+          "feature": "V12",
+          "prob": 0.41619113087654114,
+          "flipped": true
+        }
+      ]
+    }
+  ],
+  "audit_report_md": "E:\\study\\neuro-symbolic-xai-fraud\\outputs\\improved\\p3\\counterfactual_audit_reports.md",
+  "figure": "E:\\study\\neuro-symbolic-xai-fraud\\outputs\\improved\\p3\\p3_faithfulness_and_counterfactuals.png",
+  "total_seconds": 11.477465500000108
+}
