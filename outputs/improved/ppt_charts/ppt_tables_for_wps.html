@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第 4 章结果分析 — WPS PPT 表格一键复制页</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      margin: 0;
+      padding: 28px 36px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 22px;
+      color: #1b365d;
+      margin-bottom: 6px;
+    }
+    .tip {
+      background: #eef4fb;
+      border-left: 4px solid #1b365d;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 18px 22px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1b365d;
+    }
+    .btn {
+      background: #1b365d;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover {
+      background: #274c82;
+    }
+    .btn.copied {
+      background: #1f8a70;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+    th {
+      background-color: #1b365d;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+    }
+    td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+    tr.alt td {
+      background-color: #f8fafc;
+    }
+    tr.highlight td {
+      background-color: #fff5f5;
+      color: #1b365d;
+      font-weight: 700;
+    }
+    .best {
+      color: #c0392b;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>第 4 章「结果分析与评估」— WPS PPT 表格复制页</h1>
+    <div class="tip">
+      <strong>使用方法：</strong>在浏览器中打开本页，点击任意表格右上角的<strong>「一键复制表格」</strong>，切回 WPS 演示（PPT）按 <strong>Ctrl + V</strong>，即可直接粘贴为可编辑的原生表格（保留配色、加粗与居中对齐）。如果粘贴后想套用自己 PPT 模板配色，点击粘贴右下角小图标选「匹配目标样式」即可。
+    </div>
+
+    <!-- Table 1A -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">第 1 页 · 表 A：时间划分多模型性能对比（窄列高行版，适合半页排版）</div>
+        <button class="btn" onclick="copyTable('tbl-1a', this)">一键复制表格</button>
+      </div>
+      <table id="tbl-1a" style="width:500px;table-layout:fixed;border-collapse:collapse;">
+        <colgroup>
+          <col style="width:92px;" />
+          <col style="width:76px;" />
+          <col style="width:74px;" />
+          <col style="width:78px;" />
+          <col style="width:90px;" />
+          <col style="width:90px;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">模型</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">F1<br>分数 ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">精确率<br>↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">PR-AUC<br>↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">Recall@<br>FPR≤0.1% ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">正常误报<br>(/5.69万) ↓</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;padding:13px 4px;">逻辑回归</td>
+            <td style="padding:13px 4px;">0.7812</td>
+            <td style="padding:13px 4px;">94.3%</td>
+            <td style="padding:13px 4px;">0.7373</td>
+            <td style="padding:13px 4px;">80.0%</td>
+            <td style="padding:13px 4px;">3</td>
+          </tr>
+          <tr class="alt">
+            <td style="text-align:center;padding:13px 4px;">随机森林</td>
+            <td style="padding:13px 4px;">0.7917</td>
+            <td style="padding:13px 4px;">82.6%</td>
+            <td style="padding:13px 4px;"><strong>0.8112</strong></td>
+            <td style="padding:13px 4px;">80.0%</td>
+            <td style="padding:13px 4px;">12</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;padding:13px 4px;">HistGBDT</td>
+            <td style="padding:13px 4px;">0.7752</td>
+            <td style="padding:13px 4px;">92.6%</td>
+            <td style="padding:13px 4px;">0.7867</td>
+            <td style="padding:13px 4px;">80.0%</td>
+            <td style="padding:13px 4px;">4</td>
+          </tr>
+          <tr class="alt">
+            <td style="text-align:center;padding:13px 4px;">基线 MLP</td>
+            <td style="padding:13px 4px;">0.7805</td>
+            <td style="padding:13px 4px;"><strong>100.0%</strong></td>
+            <td style="padding:13px 4px;">0.8070</td>
+            <td style="padding:13px 4px;">81.3%</td>
+            <td style="padding:13px 4px;">0</td>
+          </tr>
+          <tr class="highlight">
+            <td style="text-align:center;padding:13px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">本文模型</td>
+            <td style="padding:13px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">0.8092</td>
+            <td style="padding:13px 4px;background:#FFF5F5;font-weight:bold;">94.6%</td>
+            <td style="padding:13px 4px;background:#FFF5F5;font-weight:bold;">0.8062</td>
+            <td style="padding:13px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">82.7%</td>
+            <td style="padding:13px 4px;background:#FFF5F5;font-weight:bold;">3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 1B -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">第 1 页 · 表 B：分层随机划分多模型性能对比（辅助协议，98 笔真实欺诈）</div>
+        <button class="btn" onclick="copyTable('tbl-1b', this)">一键复制表格</button>
+      </div>
+      <table id="tbl-1b">
+        <thead>
+          <tr>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:left;">模型</th>
+            <th style="background:#1B365D;color:#FFFFFF;">F1 分数 ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;">精确率 ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;">PR-AUC ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;">ROC-AUC ↑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:left;">逻辑回归</td>
+            <td>0.8187</td>
+            <td>83.2%</td>
+            <td>0.7115</td>
+            <td>0.9725</td>
+          </tr>
+          <tr class="alt">
+            <td style="text-align:left;">随机森林</td>
+            <td>0.8023</td>
+            <td>89.9%</td>
+            <td>0.8470</td>
+            <td>0.9771</td>
+          </tr>
+          <tr>
+            <td style="text-align:left;">HistGBDT</td>
+            <td><strong>0.8556</strong></td>
+            <td>89.9%</td>
+            <td><strong>0.8647</strong></td>
+            <td>0.9762</td>
+          </tr>
+          <tr class="alt">
+            <td style="text-align:left;">基线 MLP</td>
+            <td>0.8182</td>
+            <td>81.0%</td>
+            <td>0.8603</td>
+            <td>0.9848</td>
+          </tr>
+          <tr class="highlight">
+            <td style="text-align:left;background:#FFF5F5;font-weight:bold;color:#C0392B;">本文模型（门控神经符号）</td>
+            <td style="background:#FFF5F5;font-weight:bold;">0.8415</td>
+            <td style="background:#FFF5F5;font-weight:bold;color:#C0392B;">90.6%</td>
+            <td style="background:#FFF5F5;font-weight:bold;">0.8602</td>
+            <td style="background:#FFF5F5;font-weight:bold;color:#C0392B;">0.9854</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 2 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">第 2 页 · 核心模块消融实验对比表（5 列精简窄版，适合半页排版）</div>
+        <button class="btn" onclick="copyTable('tbl-2', this)">一键复制表格</button>
+      </div>
+      <table id="tbl-2" style="width:450px;table-layout:fixed;border-collapse:collapse;">
+        <colgroup>
+          <col style="width:104px;" />
+          <col style="width:84px;" />
+          <col style="width:82px;" />
+          <col style="width:94px;" />
+          <col style="width:86px;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">模型变体</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">整体 F1<br>(分层) ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">仅用规则<br>F1 ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">屏蔽规则后<br>概率降幅 ↑</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">判欺诈时<br>规则权重 α</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td style="text-align:center;padding:15px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">完整模型</td>
+            <td style="padding:15px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">0.8415</td>
+            <td style="padding:15px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">0.7463</td>
+            <td style="padding:15px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">0.308</td>
+            <td style="padding:15px 4px;background:#FFF5F5;font-weight:bold;">0.628</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;padding:15px 4px;">去掉组合规则</td>
+            <td style="padding:15px 4px;">0.8362</td>
+            <td style="padding:15px 4px;">0.7407</td>
+            <td style="padding:15px 4px;">0.230</td>
+            <td style="padding:15px 4px;">0.586</td>
+          </tr>
+          <tr class="alt">
+            <td style="text-align:center;padding:15px 4px;">固定门控 (0.5)</td>
+            <td style="padding:15px 4px;">0.8343</td>
+            <td style="padding:15px 4px;">0.7286</td>
+            <td style="padding:15px 4px;">0.222</td>
+            <td style="padding:15px 4px;">0.500</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;padding:15px 4px;">去掉辅助监督</td>
+            <td style="padding:15px 4px;">0.8100</td>
+            <td style="padding:15px 4px;">0.7407</td>
+            <td style="padding:15px 4px;">0.132</td>
+            <td style="padding:15px 4px;">0.378</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 4 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">第 4 页 · 重复解释稳定性对比表（窄列高行版，适合半页排版）</div>
+        <button class="btn" onclick="copyTable('tbl-4', this)">一键复制表格</button>
+      </div>
+      <table id="tbl-4" style="width:450px;table-layout:fixed;border-collapse:collapse;">
+        <colgroup>
+          <col style="width:136px;" />
+          <col style="width:124px;" />
+          <col style="width:95px;" />
+          <col style="width:95px;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">解释方式</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">重复 10 次<br>一致性</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">归因最大<br>标准差 ↓</th>
+            <th style="background:#1B365D;color:#FFFFFF;text-align:center;padding:12px 4px;line-height:1.35;">归因平均<br>标准差 ↓</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td style="text-align:center;padding:16px 4px;background:#FFF5F5;font-weight:bold;color:#C0392B;">本文模型<br>（内置规则）</td>
+            <td style="padding:16px 4px;background:#FFF5F5;font-weight:bold;color:#1F8A70;">10/10 完全一致</td>
+            <td style="padding:16px 4px;background:#FFF5F5;font-weight:bold;color:#1F8A70;">0.0000</td>
+            <td style="padding:16px 4px;background:#FFF5F5;font-weight:bold;color:#1F8A70;">0.0000</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;padding:16px 4px;">基线 MLP<br>+ KernelSHAP</td>
+            <td style="padding:16px 4px;">采样存在波动</td>
+            <td style="padding:16px 4px;">0.0566</td>
+            <td style="padding:16px 4px;">0.0321</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function copyTable(tableId, btn) {
+      const table = document.getElementById(tableId);
+      const range = document.createRange();
+      range.selectNode(table);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        document.execCommand("copy");
+        const oldText = btn.textContent;
+        btn.textContent = "已复制！去 WPS 按 Ctrl+V";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = oldText;
+          btn.classList.remove("copied");
+        }, 2000);
+      } catch (e) {
+        alert("自动复制失败，请手动框选表格后按 Ctrl+C 复制。");
+      }
+      selection.removeAllRanges();
+    }
+  </script>
+</body>
+</html>
